@@ -145,7 +145,7 @@ QStringList MetaStack::getExpanded(const Location& location)
     return top().accum;
 }
 
-QT_STATIC_CONST_IMPL QString Config::dot = QLatin1String(".");
+const QString Config::dot = QLatin1String(".");
 QMap<QString, QString> Config::uncompressedFiles;
 QMap<QString, QString> Config::extractedDirs;
 int Config::numInstances;
@@ -267,7 +267,7 @@ int Config::getInt(const QString& var) const
   First, this function looks up the configuration variable \a var
   in the location map and, if found, sets the internal variable
   \c{lastLoc} to the Location that \a var maps to.
-  
+
   Then it looks up the configuration variable \a var in the string
   map, and returns the string that \a var maps to.
  */
@@ -292,7 +292,7 @@ QSet<QString> Config::getStringSet(const QString& var) const
   First, this function looks up the configuration variable \a var
   in the location map and, if found, sets the internal variable
   \c{lastLoc} the Location that \a var maps to.
-  
+
   Then it looks up the configuration variable \a var in the string
   list map, and returns the string list that \a var maps to.
  */
@@ -876,8 +876,8 @@ QStringList Config::getFilesHere(const QString& dir,
         if (!fn->startsWith(QLatin1Char('~')))
             result.append(dirInfo.filePath(*fn));
 	++fn;
-    }    
-    
+    }
+
     dirInfo.setNameFilters(QStringList("*"));
     dirInfo.setFilter(QDir::Dirs|QDir::NoDotAndDotDot);
     fileNames = dirInfo.entryList();

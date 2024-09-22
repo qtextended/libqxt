@@ -27,7 +27,7 @@ adp_docs.depends += sub-tools-3rdparty-qdoc3
 docs.depends = adp_docs
 QMAKE_EXTRA_TARGETS += adp_docs docs
 
-htmldocs.files = $$QXT_BUILD_TREE/doc/html/*
+htmldocs.files = $$files($$QXT_BUILD_TREE/doc/html/*)
 htmldocs.path = $$QXT_INSTALL_DOCS
 htmldocs.CONFIG += no_check_exist
 

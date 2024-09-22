@@ -74,7 +74,7 @@ class Config
     QRegExp getRegExp(const QString& var) const;
     QList<QRegExp> getRegExpList(const QString& var) const;
     QSet<QString> subVars(const QString& var) const;
-    QStringList getAllFiles(const QString& filesVar, 
+    QStringList getAllFiles(const QString& filesVar,
                             const QString& dirsVar,
                             const QString& defaultNameFilter,
                             const QSet<QString> &excludedDirs = QSet<QString>());
@@ -82,14 +82,14 @@ class Config
     static QStringList getFilesHere(const QString& dir,
                                     const QString& nameFilter,
                                     const QSet<QString> &excludedDirs = QSet<QString>());
-    static QString findFile(const Location& location, 
+    static QString findFile(const Location& location,
                             const QStringList &files,
-                            const QStringList& dirs, 
+                            const QStringList& dirs,
                             const QString& fileName,
                             QString& userFriendlyFilePath);
-    static QString findFile(const Location &location, 
+    static QString findFile(const Location &location,
                             const QStringList &files,
-                            const QStringList &dirs, 
+                            const QStringList &dirs,
                             const QString &fileBase,
                             const QStringList &fileExtensions,
                             QString &userFriendlyFilePath);
@@ -100,7 +100,7 @@ class Config
     static int numParams(const QString& value);
     static bool removeDirContents(const QString& dir);
 
-    QT_STATIC_CONST QString dot;
+    static const QString dot;
 
  private:
     static bool isMetaKeyChar(QChar ch);

@@ -84,14 +84,14 @@ class Location
     int lineNo() const { return stkTop->lineNo; }
     int columnNo() const { return stkTop->columnNo; }
     bool etc() const { return etcetera; }
-    void warning(const QString& message, 
+    void warning(const QString& message,
                  const QString& details = QString()) const;
-    void error(const QString& message, 
+    void error(const QString& message,
                const QString& details = QString()) const;
-    void fatal(const QString& message, 
+    void fatal(const QString& message,
                const QString& details = QString()) const;
 
-    QT_STATIC_CONST Location null;
+    static const Location null;
 
     static void initialize(const Config& config);
     static void terminate();
@@ -108,7 +108,7 @@ class Location
 	int columnNo;
     };
 
-    void emitMessage(MessageType type, 
+    void emitMessage(MessageType type,
                      const QString& message,
                      const QString& details) const;
     QString toString() const;

@@ -15,6 +15,7 @@ SOURCES += qxtwebjsonrpcservice.cpp
 SOURCES += qxtwebservicedirectory.cpp
 SOURCES += qxtwebslotservice.cpp
 SOURCES += qhttpheader.cpp
+SOURCES += qxtwebfolderservice.cpp
 #SOURCES += qxtwebtemplate.cpp
 
 HEADERS += qxtabstracthttpconnector.h
@@ -34,5 +35,6 @@ HEADERS += qxtwebservicedirectory.h
 HEADERS += qxtwebservicedirectory_p.h
 HEADERS += qxtwebslotservice.h
 HEADERS += qhttpheader.h
+HEADERS += qxtwebfolderservice.h
 #HEADERS += qxtwebtemplate.h
 #HEADERS += qxtwebtemplate_p.h

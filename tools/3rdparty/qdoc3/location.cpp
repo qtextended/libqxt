@@ -52,7 +52,7 @@
 
 QT_BEGIN_NAMESPACE
 
-QT_STATIC_CONST_IMPL Location Location::null;
+const Location Location::null;
 
 int Location::tabSize;
 QString Location::programName;
@@ -63,7 +63,7 @@ QRegExp *Location::spuriousRegExp = 0;
 
   \brief The Location class keeps track of where we are in a file.
 
-  It maintains a stack of file positions. A file position 
+  It maintains a stack of file positions. A file position
   consists of the file path, line number, and column number.
   The location is used for printing error messages that are
   tied to a location in a file.
@@ -311,7 +311,7 @@ void Location::information(const QString& message)
 }
 
 /*!
-  Report a program bug, including the \a hint. 
+  Report a program bug, including the \a hint.
  */
 void Location::internalError(const QString& hint)
 {
@@ -348,7 +348,7 @@ void Location::emitMessage(MessageType type,
 
 /*!
   Converts the location to a string to be prepended to error
-  messages. 
+  messages.
  */
 QString Location::toString() const
 {
@@ -386,7 +386,7 @@ QString Location::top() const
 {
     QString str = filePath();
     if (lineNo() >= 1) {
-        str += QLatin1Char(':'); 
+        str += QLatin1Char(':');
         str += QString::number(lineNo());
 #if 0
         if (columnNo() >= 1)

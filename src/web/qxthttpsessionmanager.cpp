@@ -494,6 +494,7 @@ void QxtHttpSessionManager::incomingRequest(quint32 requestID, const QHttpReques
         service = qxt_d().staticService;
         if (!service) {
             postEvent(new QxtWebErrorEvent(0, requestID, 500, "Internal Configuration Error"));
+            return;
         }
     }
     if (content) {

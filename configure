@@ -304,6 +304,10 @@ configtest openssl OPENSSL $NO_OPENSSL
 configtest xrandr XRANDR $NO_XRANDR
 configtest websockets WEBSOCKETS $NO_WEBSOCKETS
 
+if [[ "$NO_LIBSSH" == "1" ]]; then
+    writeDefine NO_LIBSSH
+fi
+
 if [[ "$QXT_MAC" == "0" ]]; then
     configtest zeroconf ZEROCONF $NO_ZEROCONF
 else
