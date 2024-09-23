@@ -156,13 +156,18 @@ static QString extractPathLevel(QxtWebRequestEvent* event)
  */
 void QxtWebServiceDirectory::pageRequestedEvent(QxtWebRequestEvent* event)
 {
+    QUrl originalUrl = event->url;
     QString path = extractPathLevel(event);
     if (path.isEmpty())
     {
+        // Set the original URL back so that indexRequested can inspect it unmodified
+        event->url = originalUrl;
         indexRequested(event);
     }
     else if (!qxt_d().services.contains(path))
     {
+        // Set the original URL back so that the next handler can inspect it unmodified
+        event->url = originalUrl;
         unknownServiceRequested(event, path);
     }
     else if (event->url.path().isEmpty())
@@ -217,6 +222,10 @@ void QxtWebServiceDirectory::functionInvokedEvent(QxtWebRequestEvent* event) {
  */
 void QxtWebServiceDirectory::unknownServiceRequested(QxtWebRequestEvent* event, const QString& name)
 {
+    QString path = event->url.path();
+    if (!path.startsWith("/")) {
+      event->url.setPath("/" + path);
+    }
     unhandled(event, ("Service &quot;" + QString(name).replace('<', "&lt") + "&quot; not known").toUtf8());
 }
 
