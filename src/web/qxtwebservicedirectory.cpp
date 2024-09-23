@@ -218,7 +218,7 @@ void QxtWebServiceDirectory::functionInvokedEvent(QxtWebRequestEvent* event) {
  */
 void QxtWebServiceDirectory::unknownServiceRequested(QxtWebRequestEvent* event, const QString& name)
 {
-    postEvent(new QxtWebErrorEvent(event->sessionID, event->requestID, 404, ("Service &quot;" + QString(name).replace('<', "&lt") + "&quot; not known").toUtf8()));
+    unhandled(event, ("Service &quot;" + QString(name).replace('<', "&lt") + "&quot; not known").toUtf8());
 }
 
 /*!

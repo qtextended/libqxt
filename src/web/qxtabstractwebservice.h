@@ -56,6 +56,12 @@ public:
 #endif
     // virtual void functionInvokedEvent(QxtWebRequestEvent* event) = 0; // todo: implement
 
+    QxtAbstractWebService* unhandledEventService() const;
+    void setUnhandledEventService(QxtAbstractWebService* service);
+
+protected:
+    virtual void unhandled(QxtWebRequestEvent* event, const QByteArray& message = QByteArray());
+
 private:
     QXT_DECLARE_PRIVATE(QxtAbstractWebService)
 };

@@ -115,14 +115,14 @@ void QxtWebFolderService::pageRequestedEvent(QxtWebRequestEvent* event)
   }
   path = dir.absoluteFilePath(path);
   if (dir.relativeFilePath(path).startsWith("../") || !QFile::exists(path)) {
-    pageNotFound(event);
+    unhandled(event);
     return;
   }
 
   QFile* file = new QFile(path, this);
   if (!file->open(QIODevice::ReadOnly)) {
     delete file;
-    pageNotFound(event);
+    unhandled(event);
     return;
   }
 
@@ -130,15 +130,4 @@ void QxtWebFolderService::pageRequestedEvent(QxtWebRequestEvent* event)
   response->streaming = false;
   response->contentType = QMimeDatabase().mimeTypeForFile(path).name().toUtf8();
   postEvent(response);
-}
-
-/*!
- * Controls the response if \a event requests a file that is not accessible.
- *
- * The default behavior is to return an HTTP 404 error with a simple "Not
- * Found" message. Override this function to customize this behavior.
- */
-void QxtWebFolderService::pageNotFound(QxtWebRequestEvent* event)
-{
-  postEvent(new QxtWebErrorEvent(event->sessionID, event->requestID, 404, "<h1>Not Found</h1>"));
 }

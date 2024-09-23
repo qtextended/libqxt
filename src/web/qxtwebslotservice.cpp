@@ -92,12 +92,9 @@ QUrl QxtWebSlotService::self(QxtWebRequestEvent* event)
     return r;
 }
 
-/*!
-    \reimp
- */
-void QxtWebSlotService::pageRequestedEvent(QxtWebRequestEvent* event)
+static QPair<QByteArray, QStringList> parseUrl(const QUrl& url)
 {
-    QList<QString> args = event->url.path().split('/');
+    QList<QString> args = url.path().split('/');
     args.removeFirst();
     if (args.at(args.count() - 1).isEmpty())
         args.removeLast();
@@ -115,7 +112,17 @@ void QxtWebSlotService::pageRequestedEvent(QxtWebRequestEvent* event)
         args.removeFirst();
     }
 
+    return QPair<QByteArray, QStringList>(action, args);
+}
 
+/*!
+    \reimp
+ */
+void QxtWebSlotService::pageRequestedEvent(QxtWebRequestEvent* event)
+{
+    QPair<QByteArray, QStringList> parsed = parseUrl(event->url);
+    QByteArray action = parsed.first;
+    QStringList args = parsed.second;
 
     bool ok = false;
     if (args.count() > 7)
@@ -213,16 +220,14 @@ void QxtWebSlotService::pageRequestedEvent(QxtWebRequestEvent* event)
     if (!ok)
     {
         QByteArray err = "<h1>Can not find slot</h1> <pre>Class " + QByteArray(metaObject()->className()) + "\r{\npublic slots:\r    void " + action.replace('<', "&lt") + " ( QxtWebRequestEvent* event, ";
-        for (int i = 0;i < args.count();i++)
+        for (int i = 0; i < args.count(); i++) {
             err += "QString arg" + QByteArray::number(i) + ", ";
+        }
         err.chop(2);
+        err += " );\r};\r</pre> ";
 
-        err += " ); \r};\r</pre> ";
-
-        postEvent(new QxtWebErrorEvent(event->sessionID, event->requestID, 404, err));
+        unhandled(event, err);
     }
-
-
 }
 
 /*!

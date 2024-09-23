@@ -88,6 +88,7 @@ public:
     QxtAbstractWebServicePrivate() {}
 
     QxtAbstractWebSessionManager* manager;
+    QxtAbstractWebService* fallback;
 };
 #endif
 
@@ -159,3 +160,49 @@ void QxtAbstractWebService::websocketEvent(QxtWebSocketEvent* event)
   event->webSocket = nullptr;
 }
 #endif
+
+/*!
+ * Returns the service assigned to handle events that this service chooses not
+ * to handle itself.
+ *
+ * \sa setUnhandledEventService, unhandled
+ */
+QxtAbstractWebService* QxtAbstractWebService::unhandledEventService() const
+{
+  return qxt_d().fallback;
+}
+
+/*!
+ * Sets the service assigned to handle events that this service chooses not
+ * to handle itself.
+ *
+ * \sa unhandledEventService, unhandled
+ */
+void QxtAbstractWebService::setUnhandledEventService(QxtAbstractWebService* service)
+{
+  qxt_d().fallback = service;
+}
+
+/*!
+ * Pass on the handling of a page request.
+ *
+ * If a QxtAbstractWebService subclass does not wish to handle an event, it
+ * should invoke this method.
+ *
+ * If a handler has been assigned using \a setUnhandledEventService, then it
+ * will receive a pageRequestedEvent.
+ *
+ * If a handler has not been assigned, the default behavior is to return an
+ * HTTP 404 error. If a message is passed, it will be used as the response
+ * body. Otherwise, a simple "Not Found" message will be used.
+ */
+void QxtAbstractWebService::unhandled(QxtWebRequestEvent* event, const QByteArray& message)
+{
+  QxtAbstractWebService* fallback = qxt_d().fallback;
+
+  if (fallback) {
+    fallback->pageRequestedEvent(event);
+  } else {
+    postEvent(new QxtWebErrorEvent(event->sessionID, event->requestID, 404, message.isEmpty() ? "<h1>Not Found</h1>" : message));
+  }
+}

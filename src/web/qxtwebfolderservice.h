@@ -46,9 +46,6 @@ public:
 
   void pageRequestedEvent(QxtWebRequestEvent* event);
 
-protected:
-  virtual void pageNotFound(QxtWebRequestEvent* event);
-
 private:
   QXT_DECLARE_PRIVATE(QxtWebFolderService)
 };
