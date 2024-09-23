@@ -85,7 +85,7 @@ class QxtAbstractWebServicePrivate : public QxtPrivate<QxtAbstractWebService>
 {
 public:
     QXT_DECLARE_PUBLIC(QxtAbstractWebService)
-    QxtAbstractWebServicePrivate() {}
+    QxtAbstractWebServicePrivate() : fallback(nullptr) {}
 
     QxtAbstractWebSessionManager* manager;
     QxtAbstractWebService* fallback;

@@ -61,7 +61,6 @@ This accepts the URLs "/1/a/", "/1/b/", and "/2/".
 #include "qxtwebservicedirectory_p.h"
 #include "qxtwebevent.h"
 #include <QUrl>
-#include <QtDebug>
 
 #ifndef QXT_DOXYGEN_RUN
 QxtWebServiceDirectoryPrivate::QxtWebServiceDirectoryPrivate() : QObject(0)

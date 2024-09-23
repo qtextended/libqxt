@@ -62,6 +62,7 @@ will output<br>
 
 #include "qxtwebslotservice.h"
 #include "qxtwebevent.h"
+#include <QMetaMethod>
 
 /*!
     Constructs a new QxtWebSlotService with \a sm and \a parent.
@@ -124,101 +125,17 @@ void QxtWebSlotService::pageRequestedEvent(QxtWebRequestEvent* event)
     QByteArray action = parsed.first;
     QStringList args = parsed.second;
 
-    bool ok = false;
-    if (args.count() > 7)
-    {
-        ok = QMetaObject::invokeMethod(this, action,
-                                       Q_ARG(QxtWebRequestEvent*, event),
-                                       Q_ARG(QString, args.at(0)),
-                                       Q_ARG(QString, args.at(1)),
-                                       Q_ARG(QString, args.at(2)),
-                                       Q_ARG(QString, args.at(3)),
-                                       Q_ARG(QString, args.at(4)),
-                                       Q_ARG(QString, args.at(5)),
-                                       Q_ARG(QString, args.at(6)),
-                                       Q_ARG(QString, args.at(7))
-                                      );
-    }
-    else if (args.count() > 6)
-    {
-        ok = QMetaObject::invokeMethod(this, action,
-                                       Q_ARG(QxtWebRequestEvent*, event),
-                                       Q_ARG(QString, args.at(0)),
-                                       Q_ARG(QString, args.at(1)),
-                                       Q_ARG(QString, args.at(2)),
-                                       Q_ARG(QString, args.at(3)),
-                                       Q_ARG(QString, args.at(4)),
-                                       Q_ARG(QString, args.at(5)),
-                                       Q_ARG(QString, args.at(6))
-                                      );
-    }
-    else if (args.count() > 5)
-    {
-        ok = QMetaObject::invokeMethod(this, action,
-                                       Q_ARG(QxtWebRequestEvent*, event),
-                                       Q_ARG(QString, args.at(0)),
-                                       Q_ARG(QString, args.at(1)),
-                                       Q_ARG(QString, args.at(2)),
-                                       Q_ARG(QString, args.at(3)),
-                                       Q_ARG(QString, args.at(4)),
-                                       Q_ARG(QString, args.at(5))
-                                      );
-    }
-    else if (args.count() > 4)
-    {
-        ok = QMetaObject::invokeMethod(this, action,
-                                       Q_ARG(QxtWebRequestEvent*, event),
-                                       Q_ARG(QString, args.at(0)),
-                                       Q_ARG(QString, args.at(1)),
-                                       Q_ARG(QString, args.at(2)),
-                                       Q_ARG(QString, args.at(3)),
-                                       Q_ARG(QString, args.at(4))
-                                      );
-    }
-    else if (args.count() > 3)
-    {
-        ok = QMetaObject::invokeMethod(this, action,
-                                       Q_ARG(QxtWebRequestEvent*, event),
-                                       Q_ARG(QString, args.at(0)),
-                                       Q_ARG(QString, args.at(1)),
-                                       Q_ARG(QString, args.at(2)),
-                                       Q_ARG(QString, args.at(3))
-                                      );
-    }
-    else if (args.count() > 2)
-    {
-        ok = QMetaObject::invokeMethod(this, action,
-                                       Q_ARG(QxtWebRequestEvent*, event),
-                                       Q_ARG(QString, args.at(0)),
-                                       Q_ARG(QString, args.at(1)),
-                                       Q_ARG(QString, args.at(2))
-                                      );
-    }
-    else if (args.count() > 1)
-    {
-        ok = QMetaObject::invokeMethod(this, action,
-                                       Q_ARG(QxtWebRequestEvent*, event),
-                                       Q_ARG(QString, args.at(0)),
-                                       Q_ARG(QString, args.at(1))
-                                      );
-    }
-    else if (args.count() > 0)
-    {
-        ok = QMetaObject::invokeMethod(this, action,
-                                       Q_ARG(QxtWebRequestEvent*, event),
-                                       Q_ARG(QString, args.at(0))
-                                      );
-    }
-    else
-    {
-        ok = QMetaObject::invokeMethod(this, action,
-                                       Q_ARG(QxtWebRequestEvent*, event)
-                                      );
-    }
-
-
-    if (!ok)
-    {
+    QMetaMethod slot;
+    do {
+      QByteArray method = action + "(QxtWebRequestEvent*";
+      for (int i = args.count(); i > 0; --i) {
+        method += ",QString";
+      }
+      method += ")";
+      int index = metaObject()->indexOfSlot(method.constData());
+      if (index >= 0) {
+        slot = metaObject()->method(index);
+      } else if (!args.count()) {
         QByteArray err = "<h1>Can not find slot</h1> <pre>Class " + QByteArray(metaObject()->className()) + "\r{\npublic slots:\r    void " + action.replace('<', "&lt") + " ( QxtWebRequestEvent* event, ";
         for (int i = 0; i < args.count(); i++) {
             err += "QString arg" + QByteArray::number(i) + ", ";
@@ -227,7 +144,25 @@ void QxtWebSlotService::pageRequestedEvent(QxtWebRequestEvent* event)
         err += " );\r};\r</pre> ";
 
         unhandled(event, err);
-    }
+        return;
+      } else {
+        args.removeLast();
+      }
+    } while (!slot.isValid());
+
+    int n = args.count();
+    slot.invoke(
+        this,
+        Q_ARG(QxtWebRequestEvent*, event),
+        n > 0 ? Q_ARG(QString, args.at(0)) : QGenericArgument(),
+        n > 1 ? Q_ARG(QString, args.at(1)) : QGenericArgument(),
+        n > 2 ? Q_ARG(QString, args.at(2)) : QGenericArgument(),
+        n > 3 ? Q_ARG(QString, args.at(3)) : QGenericArgument(),
+        n > 4 ? Q_ARG(QString, args.at(4)) : QGenericArgument(),
+        n > 5 ? Q_ARG(QString, args.at(5)) : QGenericArgument(),
+        n > 6 ? Q_ARG(QString, args.at(6)) : QGenericArgument(),
+        n > 7 ? Q_ARG(QString, args.at(7)) : QGenericArgument()
+    );
 }
 
 /*!
